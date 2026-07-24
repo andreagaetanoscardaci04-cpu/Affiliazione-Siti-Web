@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programma Affiliati — Andrea Scardaci</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e0c;
+  --surface:#12160f;
+  --accent:#22c55e;
+  --accent-soft:#dcfce7;
+  --paper:#faf9f6;
+  --line:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.04);
+  --text:#f2f4f1;
+  --muted:rgba(242,244,241,.62);
+  --muted-dark:rgba(10,14,12,.64);
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Geist",system-ui,-apple-system,sans-serif;
+  font-weight:300;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.015em}
+em{font-style:italic;color:var(--accent)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ── nebula atmosphere ─────────────────────────── */
+.nebula{position:fixed;inset:0;pointer-events:none;z-index:0}
+.nebula::before,.nebula::after{content:"";position:absolute;border-radius:50%;filter:blur(120px)}
+.nebula::before{width:70vw;height:70vw;top:-25vw;left:-15vw;background:radial-gradient(circle,rgba(34,197,94,.16),transparent 70%)}
+.nebula::after{width:55vw;height:55vw;bottom:-20vw;right:-20vw;background:radial-gradient(circle,rgba(34,197,94,.09),transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+
+/* ── nav ───────────────────────────────────────── */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,14,12,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-size:1.05rem;letter-spacing:-.01em;color:var(--muted)}
+.logo b{font-weight:400;color:var(--accent)}
+.nav-cta{font-size:.9rem;padding:9px 20px;border:1px solid var(--line);border-radius:999px;transition:.25s}
+.nav-cta:hover{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.08)}
+
+/* ── hero ──────────────────────────────────────── */
+.hero{padding:110px 0 96px}
+.hero h1{font-size:clamp(2.6rem,7.4vw,4.6rem);max-width:14ch}
+.hero p{margin-top:32px;max-width:46ch;font-size:1.12rem;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:14px;font-size:1rem;font-weight:400;transition:.25s}
+.btn-primary{background:var(--accent);color:#06210f}
+.btn-primary:hover{background:#4ade80;transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(34,197,94,.45);background:var(--glass)}
+
+.payout{
+  margin-top:64px;display:flex;align-items:baseline;gap:26px;
+  max-width:480px;
+}
+.payout .amount{font-family:"Fraunces",serif;font-weight:500;font-size:4.6rem;color:var(--accent);line-height:1;letter-spacing:-.01em;font-variation-settings:"opsz" 144}
+.payout .amount .currency{font-family:"Fraunces",serif;font-style:italic;font-weight:500;font-size:.5em;vertical-align:.42em;margin-right:.05em;color:var(--accent-soft)}
+.payout-copy{font-size:.98rem;color:var(--muted);max-width:24ch}
+.payout-copy strong{color:var(--text);font-weight:500}
+
+@media(max-width:480px){
+  .hero{padding:76px 0 64px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .payout{flex-direction:column;align-items:flex-start;gap:18px;margin-top:48px}
+}
+
+/* ── sections ──────────────────────────────────── */
+section{padding:96px 0}
+.section-head{max-width:34ch;margin-bottom:56px}
+.kicker{display:block;font-family:"Geist",sans-serif;font-weight:500;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
+.section-head h2{font-size:clamp(2rem,4.6vw,2.9rem)}
+.section-head p{margin-top:18px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;gap:20px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{
+  padding:36px 32px;border:1px solid var(--line);border-radius:20px;background:var(--glass);
+  transition:.3s;
+}
+.step:hover{border-color:rgba(34,197,94,.32);box-shadow:0 0 40px rgba(34,197,94,.07)}
+.step .n{font-family:"Fraunces",serif;font-size:.95rem;color:var(--accent);display:block;margin-bottom:20px}
+.step h3{font-size:1.35rem;margin-bottom:12px}
+.step p{color:var(--muted);font-size:.98rem}
+
+/* who — light paper section */
+.paper{background:var(--paper);color:#0a0e0c}
+.paper .section-head p{color:var(--muted-dark)}
+.paper em{color:#15803d}
+.who{display:grid;gap:0;border-top:1px solid rgba(10,14,12,.12)}
+.who-row{
+  display:grid;gap:8px;padding:32px 0;border-bottom:1px solid rgba(10,14,12,.12);
+}
+@media(min-width:820px){.who-row{grid-template-columns:.9fr 1.1fr;gap:48px;align-items:baseline}}
+.who-row h3{font-size:1.3rem}
+.who-row p{color:var(--muted-dark)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:26px 0}
+details summary{
+  list-style:none;cursor:pointer;font-family:"Fraunces",serif;font-size:1.18rem;font-weight:500;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;transition:.2s;
+}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--accent)}
+details summary::after{content:"+";font-family:"Geist",sans-serif;font-weight:300;font-size:1.5rem;color:var(--accent);transition:.25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:16px;color:var(--muted);max-width:62ch}
+
+/* open questions */
+.open-q{margin-top:56px;padding:34px 32px;border:1px dashed rgba(34,197,94,.34);border-radius:20px;background:rgba(34,197,94,.04)}
+.open-q h3{font-size:1.2rem;margin-bottom:18px;color:var(--accent-soft)}
+.open-q ul{list-style:none;display:grid;gap:14px}
+.open-q li{color:var(--muted);padding-left:22px;position:relative;font-size:.98rem}
+.open-q li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+
+/* form */
+.form-card{padding:44px 36px;border:1px solid var(--line);border-radius:24px;background:var(--glass)}
+@media(min-width:820px){.form-card{padding:56px 52px}}
+.grid2{display:grid;gap:20px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+label{font-size:.88rem;color:var(--muted);letter-spacing:.01em}
+input,textarea,select{
+  font-family:inherit;font-weight:300;font-size:1rem;color:var(--text);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;transition:.2s;width:100%;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.05)}
+textarea{min-height:120px;resize:vertical}
+select option{background:var(--surface)}
+.form-note{margin-top:20px;font-size:.86rem;color:var(--muted)}
+button.btn-primary{border:none;cursor:pointer;font-family:inherit;width:100%;justify-content:center;margin-top:12px}
+
+/* whatsapp cta */
+.whatsapp-cta{padding-top:0}
+#candidati{padding-bottom:48px}
+.divider-label{display:flex;align-items:center;gap:18px;margin-bottom:44px;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.16em}
+.divider-label::before,.divider-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.wa-card{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;
+  padding:44px 40px;border:1px solid var(--line);border-radius:24px;background:var(--glass);
+}
+.wa-copy h3{font-size:1.3rem;margin-bottom:10px}
+.wa-copy p{color:var(--muted);max-width:44ch}
+.btn-whatsapp{background:#25D366;color:#04150a;flex:none}
+.btn-whatsapp:hover{background:#2fe273;transform:translateY(-2px)}
+.btn-whatsapp svg{width:19px;height:19px;fill:currentColor}
+@media(max-width:560px){.wa-card{flex-direction:column;align-items:stretch;text-align:center;padding:36px 28px}.btn-whatsapp{justify-content:center}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 64px;color:var(--muted);font-size:.88rem}
+.foot-top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:baseline;margin-bottom:32px}
+.foot-top .logo{font-size:1rem}
+footer p{max-width:70ch;line-height:1.75}
+footer a{color:var(--accent-soft);text-decoration:underline;text-underline-offset:3px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .btn:hover{transform:none}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="nebula" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <span class="logo">Andrea <b>Scardaci</b></span>
+    <a href="#candidati" class="nav-cta">Segnala un cliente</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1 class="reveal">Guadagna €100 per <em>ogni cliente</em> che porti.</h1>
+    <p class="reveal">Conosci palestre, personal trainer o attività locali che hanno bisogno di un sito? Presentameli. Se diventano clienti, ricevi €100.</p>
+    <div class="hero-actions reveal">
+      <a href="#candidati" class="btn btn-primary">Segnala un cliente</a>
+      <a href="#come-funziona" class="btn btn-ghost">Come funziona</a>
+    </div>
+    <div class="payout reveal">
+      <span class="amount"><span class="currency">€</span>100</span>
+      <p class="payout-copy">per <strong>ogni segnalazione</strong> che diventa un cliente pagante</p>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section id="come-funziona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Tre passaggi. <em>Nient'altro.</em></h2>
+      <p>Tu fai la presentazione. Del resto mi occupo io.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="n">Primo</span>
+        <h3>Mi presenti il contatto</h3>
+        <p>Compili il form con nome dell'attività e un recapito. Se preferisci, ci metti in contatto direttamente.</p>
+      </article>
+      <article class="step reveal">
+        <span class="n">Secondo</span>
+        <h3>Chiudo io la trattativa</h3>
+        <p>Contatto l'attività, presento il lavoro e gestisco tutto: preventivo, progetto, consegna. Tu non segui nulla.</p>
+      </article>
+      <article class="step reveal">
+        <span class="n">Terzo</span>
+        <h3>Ricevi €100</h3>
+        <p>Quando la segnalazione diventa un cliente pagante, ti verso €100. Nessun limite al numero di segnalazioni.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PER CHI -->
+<section class="paper">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Per chi ha <em>già</em> i contatti giusti.</h2>
+      <p>Non serve saper vendere, né capire di siti web. Serve conoscere le persone.</p>
+    </div>
+    <div class="who">
+      <div class="who-row reveal">
+        <h3>Titolari di attività locali</h3>
+        <p>Conosci altri imprenditori della tua zona: fornitori, colleghi, chi ha aperto vicino a te. Una presentazione vale €100.</p>
+      </div>
+      <div class="who-row reveal">
+        <h3>Personal trainer e coach</h3>
+        <p>Lavori dentro e fuori le palestre e sai quali strutture hanno una presenza online ferma a dieci anni fa.</p>
+      </div>
+      <div class="who-row reveal">
+        <h3>Freelance e creativi</h3>
+        <p>Fotografi, social media manager, videomaker: i tuoi clienti ti chiedono spesso anche il sito. Ora hai una risposta.</p>
+      </div>
+      <div class="who-row reveal">
+        <h3>Chiunque abbia una rete</h3>
+        <p>Non serve una qualifica. Se conosci un'attività che ha bisogno di un sito, la segnalazione è valida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Domande <em>frequenti</em></h2>
+    </div>
+
+    <details class="reveal">
+      <summary>Cosa conta come vendita?</summary>
+      <p>Una segnalazione diventa vendita quando l'attività firma e diventa cliente pagante. Un semplice contatto o una chiamata conoscitiva non generano compenso.</p>
+    </details>
+    <details class="reveal">
+      <summary>C'è un limite alle segnalazioni?</summary>
+      <p>No. Puoi segnalare quante attività vuoi, e ogni segnalazione andata a buon fine vale €100. Non ci sono tetti mensili né annuali.</p>
+    </details>
+    <details class="reveal">
+      <summary>Devo vendere io il servizio?</summary>
+      <p>No. Il tuo compito finisce con la presentazione. Preventivo, trattativa, progetto e consegna li gestisco interamente io.</p>
+    </details>
+    <details class="reveal">
+      <summary>Cosa succede se due persone segnalano lo stesso contatto?</summary>
+      <p>Vale la prima segnalazione ricevuta, in base alla data di invio del form.</p>
+    </details>
+    <details class="reveal">
+      <summary>Che tipo di attività cerchi?</summary>
+      <p>Palestre, studi fitness, personal trainer e attività locali italiane. Se hai un dubbio su un contatto, segnalalo comunque: valuto caso per caso.</p>
+    </details>
+    <div class="open-q reveal">
+      <h3>Da definire</h3>
+      <ul>
+        <li>L'affiliato viene retribuito subito dopo che il cliente segnalato acquista un servizio.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CANDIDATI -->
+<section id="candidati">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Fai il primo passo</span>
+      <h2>Segnala un cliente o <em>entra nel programma.</em></h2>
+      <p>Rispondo entro 48 ore.</p>
+    </div>
+
+    <form class="form-card reveal" onsubmit="event.preventDefault();this.querySelector('button').textContent='Inviato';">
+      <div class="grid2">
+        <div class="field">
+          <label for="nome">Il tuo nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="contatto">Email o telefono</label>
+          <input id="contatto" name="contatto" type="text" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tipo">Cosa vuoi fare</label>
+        <select id="tipo" name="tipo">
+          <option>Segnalare un cliente</option>
+          <option>Entrare nel programma affiliati</option>
+          <option>Entrambe</option>
+        </select>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="attivita">Nome dell'attività da segnalare</label>
+          <input id="attivita" name="attivita" type="text" placeholder="Facoltativo se ti stai solo candidando">
+        </div>
+        <div class="field">
+          <label for="citta">Città</label>
+          <input id="citta" name="citta" type="text">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="note">Come conosci l'attività, e cosa dovrei sapere</label>
+        <textarea id="note" name="note"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Invia la segnalazione</button>
+      <p class="form-note">Uso questi dati solo per contattare te e l'attività segnalata. Nessun altro utilizzo.</p>
+    </form>
+  </div>
+</section>
+
+<!-- WHATSAPP CTA -->
+<section class="whatsapp-cta">
+  <div class="wrap">
+    <div class="divider-label reveal"><span>Oppure</span></div>
+    <div class="wa-card reveal">
+      <div class="wa-copy">
+        <h3>Scrivimi su WhatsApp</h3>
+        <p>Mandami un messaggio su WhatsApp con il nome dell'attività da segnalare: ti rispondo io.</p>
+      </div>
+      <a href="https://wa.me/393922965248" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.14c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.8-.11-.41-.13-.94-.3-1.62-.6-2.86-1.24-4.72-4.13-4.86-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.18-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36Z"/></svg>
+        Scrivimi su WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="logo">Andrea <b>Scardaci</b></span>
+      <a href="https://andreascardaciportfolio.com/">Vai al portfolio →</a>
+    </div>
+    <p>Il compenso di €100 è riconosciuto per ogni segnalazione che si conclude con un cliente pagante. La partecipazione al programma non costituisce rapporto di lavoro subordinato, agenzia o mandato. Termini e condizioni definitivi vengono condivisi prima dell'attivazione.</p>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
